@@ -17,3 +17,4 @@ volatility_all/output/по_годам/
 # архивы для релиза
 /release/
 *.zip
+release_upload.log

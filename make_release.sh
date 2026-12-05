@@ -8,7 +8,7 @@ set -e
 cd "$(dirname "$0")"
 REPO=anton-dev1232/Volatility
 mkdir -p release
-rm -f release/candles_cache_part*.zip
+rm -f release/candles_cache_part1.zip release/candles_cache_part2.zip
 
 ls Свечи_2016/_cache/*.csv.gz | sort > release/files.txt
 n=$(( ($(wc -l < release/files.txt) + 1) / 2 ))
