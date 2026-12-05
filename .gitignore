@@ -1,0 +1,19 @@
+# окружение и мусор
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+._*
+
+# большие данные — лежат во вложениях к релизу «data» (см. README), в git не идут
+Свечи_2016/_cache/
+Свечи_2016/*/*_1min.xlsx
+Свечи_2016/*.log
+volatility_all/data/candles/
+volatility_all/output/volatility_panel.parquet
+volatility_all/output/volatility_panel.csv
+volatility_all/output/по_годам/
+
+# архивы для релиза
+/release/
+*.zip

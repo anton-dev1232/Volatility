@@ -1,0 +1,6 @@
+requests
+xlsxwriter
+numpy
+pandas>=2.0
+pyarrow
+matplotlib

@@ -1,0 +1,297 @@
+<title>Минутные свечи MOEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#F5F7F9; --surface:#FFFFFF; --surface-2:#EDF1F5; --ink:#0E1620; --muted:#59677A;
+    --accent:#0B6E7F; --accent-ink:#064E5A; --accent-wash:#E4F0F2; --warn:#8A5A12; --warn-wash:#F7EEDF;
+    --rule:#D7DFE8; --shadow:0 1px 2px rgba(14,22,32,.05),0 8px 24px -16px rgba(14,22,32,.18);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0B1015; --surface:#131A21; --surface-2:#18222A; --ink:#E6EDF3; --muted:#90A1B2;
+      --accent:#57C5D3; --accent-ink:#8FDCE6; --accent-wash:#10272C; --warn:#DBA560; --warn-wash:#241D11;
+      --rule:#22303C; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0B1015; --surface:#131A21; --surface-2:#18222A; --ink:#E6EDF3; --muted:#90A1B2;
+    --accent:#57C5D3; --accent-ink:#8FDCE6; --accent-wash:#10272C; --warn:#DBA560; --warn-wash:#241D11;
+    --rule:#22303C; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:400 16px/1.6 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:56px 24px 96px; display:flex; flex-direction:column; gap:52px}
+  .prose{max-width:68ch}
+  h1,h2,h3{font-family:Spectral,Georgia,serif; text-wrap:balance; margin:0}
+  h1{font-size:clamp(34px,5vw,50px); font-weight:600; letter-spacing:-.015em; line-height:1.07}
+  h2{font-size:26px; font-weight:600; letter-spacing:-.01em}
+  h3{font-size:17px; font-weight:600; font-family:"IBM Plex Sans",sans-serif}
+  p{margin:0}
+  a{color:var(--accent-ink); text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
+  code,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-variant-ligatures:none}
+  code{font-size:.88em; background:var(--surface-2); padding:.12em .36em; border-radius:3px}
+  .eyebrow{
+    font:500 12px/1 "IBM Plex Mono",monospace; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent-ink); display:flex; flex-wrap:wrap; gap:10px; align-items:center
+  }
+  .eyebrow span{color:var(--muted)}
+  header{display:flex; flex-direction:column; gap:20px; border-bottom:1px solid var(--rule); padding-bottom:36px}
+  .lead{font-size:18.5px; color:var(--muted); max-width:62ch}
+  dl.meta{
+    margin:8px 0 0; display:grid; gap:1px 28px; background:var(--rule);
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); border:1px solid var(--rule); border-radius:8px; overflow:hidden
+  }
+  dl.meta>div{background:var(--surface); padding:13px 16px; display:flex; flex-direction:column; gap:3px}
+  dl.meta dt{font:500 11px/1.2 "IBM Plex Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  dl.meta dd{margin:0; font-size:15px; font-weight:500; font-variant-numeric:tabular-nums}
+  section{display:flex; flex-direction:column; gap:18px}
+  .sechead{display:flex; flex-direction:column; gap:7px}
+  .sechead .kicker{font:500 11px/1 "IBM Plex Mono",monospace; letter-spacing:.13em; text-transform:uppercase; color:var(--accent-ink)}
+  .scroll{overflow-x:auto; border:1px solid var(--rule); border-radius:10px; background:var(--surface); box-shadow:var(--shadow)}
+  table{border-collapse:collapse; width:100%; min-width:640px; font-size:14.5px}
+  caption{caption-side:bottom; padding:12px 16px; text-align:left; color:var(--muted); font-size:13.5px; border-top:1px solid var(--rule)}
+  th,td{text-align:left; padding:10px 16px; border-bottom:1px solid var(--rule); vertical-align:top}
+  thead th{
+    position:sticky; top:0; background:var(--surface-2); color:var(--ink);
+    font:500 11.5px/1.3 "IBM Plex Mono",monospace; letter-spacing:.07em; text-transform:uppercase; white-space:nowrap
+  }
+  tbody tr:last-child td{border-bottom:0}
+  .fld{font-family:"IBM Plex Mono",monospace; font-weight:500; white-space:nowrap; color:var(--accent-ink)}
+  .num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .unit{white-space:nowrap; color:var(--muted); font-size:13.5px}
+  pre{
+    margin:0; padding:16px 18px; background:var(--surface); border:1px solid var(--rule); border-radius:10px;
+    overflow-x:auto; font:400 13.5px/1.65 "IBM Plex Mono",monospace; box-shadow:var(--shadow)
+  }
+  pre b{font-weight:500; color:var(--accent-ink)}
+  pre i{font-style:normal; color:var(--muted)}
+  .notes{display:flex; flex-direction:column; gap:14px}
+  .note{
+    background:var(--surface); border:1px solid var(--rule); border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0; padding:15px 18px; display:flex; flex-direction:column; gap:7px; box-shadow:var(--shadow)
+  }
+  .note.warn{border-left-color:var(--warn); background:var(--warn-wash)}
+  .note p{color:var(--muted); max-width:72ch}
+  .note strong{color:var(--ink)}
+  .pill{
+    display:inline-block; font:500 11px/1.5 "IBM Plex Mono",monospace; letter-spacing:.06em;
+    padding:1px 7px; border-radius:20px; background:var(--accent-wash); color:var(--accent-ink); white-space:nowrap
+  }
+  ul.tight{margin:0; padding-left:20px; color:var(--muted); display:flex; flex-direction:column; gap:6px}
+  ul.tight strong{color:var(--ink); font-weight:500}
+  footer{border-top:1px solid var(--rule); padding-top:22px; color:var(--muted); font-size:14px; display:flex; flex-direction:column; gap:6px}
+  @media (max-width:640px){ .wrap{padding:36px 16px 72px; gap:42px} th,td{padding:9px 12px} }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">MOEX ISS API <span>/</span> режим TQBR <span>/</span> interval=1</div>
+    <h1>Минутные свечи MOEX</h1>
+    <p class="lead">Топ-40 акций по капитализации, поминутно за год. Что лежит в каждом файле, что означает каждое поле и где данные ведут себя не так, как ожидаешь.</p>
+    <dl class="meta">
+      <div><dt>Период</dt><dd>27.09.2025 — 27.09.2026</dd></div>
+      <div><dt>Свечей</dt><dd>9 575 141</dd></div>
+      <div><dt>Файлов</dt><dd>40 + сводка</dd></div>
+      <div><dt>Объём</dt><dd>401 МБ</dd></div>
+      <div><dt>Часовой пояс</dt><dd>Europe/Moscow</dd></div>
+      <div><dt>Папка</dt><dd class="mono" style="font-size:13.5px">~/Desktop/Свечи</dd></div>
+    </dl>
+  </header>
+
+  <section>
+    <div class="sechead"><span class="kicker">Что в папке</span><h2>Один файл на бумагу плюс сводка</h2></div>
+    <pre><b>Свечи/</b>
+  <b>_TOP40_summary.xlsx</b>   <i>состав топ-40, что исключено, параметры выгрузки</i>
+  <b>SBER_1min.xlsx</b>        <i>минутки по одной бумаге — по файлу на тикер, всего 40</i>
+  <b>ROSN_1min.xlsx</b>
+  <b>…</b>
+  <b>ОПИСАНИЕ_ДАННЫХ.md</b>   <i>это же описание текстом, рядом с данными</i></pre>
+    <p class="prose">Разбивка по файлам не косметическая: лист Excel держит 1 048 576 строк, а год минуток по одной ликвидной бумаге — это до 297 тысяч строк. Сорок бумаг в один лист не уместились бы.</p>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="kicker">Файл бумаги · лист minute_candles</span><h2>Восемь полей одной минуты</h2></div>
+    <p class="prose">Одна строка — одна минута торгов. Строка существует только если в эту минуту прошла хотя бы одна сделка.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Колонка</th><th>Тип</th><th>Единицы</th><th>Содержание</th></tr></thead>
+        <tbody>
+          <tr><td class="fld">BEGIN (МСК)</td><td>дата-время</td><td class="unit">МСК</td><td>Начало минутного интервала — метка самой свечи. Уникален внутри файла</td></tr>
+          <tr><td class="fld">END (МСК)</td><td>дата-время</td><td class="unit">МСК</td><td>Конец интервала, всегда <code>:59</code> той же минуты. По смыслу дублирует BEGIN</td></tr>
+          <tr><td class="fld">OPEN</td><td>число</td><td class="unit">₽ за акцию</td><td>Цена <strong>первой</strong> сделки внутри минуты</td></tr>
+          <tr><td class="fld">HIGH</td><td>число</td><td class="unit">₽ за акцию</td><td><strong>Максимальная</strong> цена сделки за минуту</td></tr>
+          <tr><td class="fld">LOW</td><td>число</td><td class="unit">₽ за акцию</td><td><strong>Минимальная</strong> цена сделки за минуту</td></tr>
+          <tr><td class="fld">CLOSE</td><td>число</td><td class="unit">₽ за акцию</td><td>Цена <strong>последней</strong> сделки внутри минуты</td></tr>
+          <tr><td class="fld">VOLUME</td><td>целое</td><td class="unit">штуки акций</td><td>Сколько бумаг перешло из рук в руки. Не лоты, а штуки</td></tr>
+          <tr><td class="fld">VALUE, RUB</td><td>число</td><td class="unit">₽</td><td>Оборот минуты: сумма цена × количество по всем сделкам</td></tr>
+        </tbody>
+        <caption>Лист <code>info</code> в том же файле — паспорт выгрузки: тикер, бумага, режим торгов, интервал, число свечей, первая и последняя свеча, часовой пояс, URL запроса к ISS, время выгрузки.</caption>
+      </table>
+    </div>
+    <h3>Живая строка из SBER_1min.xlsx</h3>
+    <pre>BEGIN                END                  OPEN     HIGH     LOW      CLOSE    VOLUME     VALUE, RUB
+<b>2026-09-25 17:03:00  2026-09-25 17:03:59  275.02   275.11   275.00   275.11   787 994    216 699 645.41</b>
+
+<i>В 17:03 Сбер открылся на 275.02 ₽, ходил между 275.00 и 275.11, закрыл минуту
+на 275.11; прошло 787 994 акции на 216.7 млн ₽.</i></pre>
+    <ul class="tight">
+      <li><strong>VWAP минуты = VALUE / VOLUME.</strong> Здесь 216 699 645.41 / 787 994 = 275.00 ₽ — средняя цена сделки, устойчивее CLOSE.</li>
+      <li><strong>Всегда LOW ≤ OPEN, CLOSE ≤ HIGH.</strong> Если все четыре равны — за минуту была одна сделка или все прошли по одной цене.</li>
+      <li><strong>VOLUME именно в штуках</strong> — это видно из арифметики: лот Сбера 10 акций, и делёж оборота на лоты дал бы 2750 ₽ вместо 275 ₽.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="kicker">_TOP40_summary.xlsx</span><h2>Сводка: три листа</h2></div>
+    <p class="prose">Лист <code>top_by_capitalization</code> — 40 строк с включённым автофильтром, карта всей выгрузки.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Колонка</th><th>Содержание</th></tr></thead>
+        <tbody>
+          <tr><td class="fld">#</td><td>Место в рейтинге по капитализации, 1 — крупнейшая</td></tr>
+          <tr><td class="fld">Тикер</td><td>Код бумаги на MOEX, он же начало имени файла</td></tr>
+          <tr><td class="fld">Наименование</td><td>Полное название бумаги (поле SECNAME из ISS)</td></tr>
+          <tr><td class="fld">Тип</td><td>SECTYPE: <span class="pill">1 = ао</span> обыкновенная, <span class="pill">2 = ап</span> привилегированная. В этой выгрузке все 40 — ао</td></tr>
+          <tr><td class="fld">ISIN</td><td>Международный идентификатор бумаги</td></tr>
+          <tr><td class="fld">Капитализация, RUB</td><td>ISSUECAPITALIZATION из marketdata; если биржа не отдала — акций × цена</td></tr>
+          <tr><td class="fld">Капитализация, млрд RUB</td><td>То же в миллиардах — чтобы читать глазами</td></tr>
+          <tr><td class="fld">Акций в выпуске</td><td>ISSUESIZE, размер выпуска в штуках</td></tr>
+          <tr><td class="fld">Цена, RUB</td><td>Последняя цена на момент выгрузки (LAST, иначе MARKETPRICE или PREVPRICE)</td></tr>
+          <tr><td class="fld">Тикеры эмитента</td><td>Все бумаги компании: <code>SBER,SBERP</code> или <code>TATN,TATNP</code></td></tr>
+          <tr><td class="fld">Свечей выгружено</td><td>Число строк на листе <code>minute_candles</code> соответствующего файла</td></tr>
+          <tr><td class="fld">Первая свеча</td><td>BEGIN первой свечи в файле</td></tr>
+          <tr><td class="fld">Последняя свеча</td><td>BEGIN последней свечи в файле</td></tr>
+          <tr><td class="fld">Файл</td><td>Имя файла с данными</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="tight">
+      <li><strong>excluded_not_traded</strong> — кого выбросили и почему: <code>GAZT</code> (819.8 млрд ₽) и <code>GAZS</code> (173.3 млрд ₽) прошли по капитализации, но за год по ним не было ни одной сделки, поэтому минутных свечей не существует. Их места заняли <code>MGNT</code> и <code>UGLD</code>.</li>
+      <li><strong>info</strong> — параметры прогона: период, режим торгов, метод рейтинга, число тикеров, всего свечей, ошибки, состояние фильтра торгуемости, источник, часовой пояс, время формирования.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="kicker">Метод</span><h2>Как считалась капитализация</h2></div>
+    <p class="prose">Основа — поле <code>ISSUECAPITALIZATION</code> блока marketdata режима TQBR; если биржа его не отдала, капитализация считается как <code>ISSUESIZE × последняя цена</code>.</p>
+    <p class="prose">Рейтинг построен <strong>по эмитентам, а не по бумагам</strong>: обыкновенные и привилегированные акции одной компании суммируются (SBER + SBERP, TATN + TATNP, SNGS + SNGSP, BANE + BANEP), а представляет компанию обыкновенная акция. Иначе префы занимали бы отдельные места и вытесняли другие компании.</p>
+    <div class="note warn">
+      <h3>Это полная капитализация, а не free-float</h3>
+      <p>Поэтому наверх попадают бумаги с огромным выпуском и копеечной ценой: <code>UNAC</code> — 1.03 трлн акций по 0.39 ₽, <code>HYDR</code> — 445 млрд по 0.39 ₽, <code>UGLD</code> — 223 млрд по 0.72 ₽. Торгуемого объёма в них несопоставимо меньше, чем капитализация обещает.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="kicker">Особенности · читать до расчётов</span><h2>Где данные ведут себя неожиданно</h2></div>
+    <div class="notes">
+      <div class="note">
+        <h3>Пропуски минут — это норма, а не потеря</h3>
+        <p>Свеча — агрегат сделок, а не отметка времени: нет сделок в минуту, нет строки. У ликвидных бумаг 290–297 тыс. строк за год, у <code>AKRN</code> — 31 342. По AKRN подряд идут лишь <strong>27%</strong> свечей, у <strong>33%</strong> разрыв 6–30 минут.</p>
+      </div>
+      <div class="note">
+        <h3>Выходные, утро и вечер — тонкая ликвидность</h3>
+        <p>MOEX торгует и по выходным, но объёмы там мизерные. Воскресенье 28.09.2025: у AKRN <strong>13 свечей</strong> и 349 802 ₽ оборота, у SBER — 541 свеча. В понедельник у AKRN уже 102 свечи и 15.2 млн ₽. Утренняя сессия идёт с 06:50, вечерняя до 23:50, так что полный день даёт около 1000 минут.</p>
+      </div>
+      <div class="note">
+        <h3>У четырёх бумаг история короче года</h3>
+        <p><code>OZON</code> — с 11.11.2025 (торги приостанавливались; минутная история на TQBR вообще есть с 2020 года). <code>DOMRF</code> — с 20.11.2025, раньше минуток на TQBR нет вообще. <code>EVRZ</code> — только 19.05.2026 – 25.09.2026, всего 10 561 свеча. <code>YDEX</code> — с понедельника 29.09.2025, в выходные 27–28.09 бумага не торговалась. Сверяйся с колонками «Первая/Последняя свеча», прежде чем сравнивать бумаги между собой.</p>
+      </div>
+      <div class="note">
+        <h3>Правый край окна — момент выгрузки</h3>
+        <p>Окно закрылось 27.09.2026 в 20:22, поэтому последняя свеча у бумаг разная: у ликвидных 16:51–17:04, у MGNT и UGLD — 18:59. Это не обрыв данных, а разное время последней сделки.</p>
+      </div>
+      <div class="note warn">
+        <h3>Волатильность нельзя считать по соседним строкам</h3>
+        <p>Наивный <code>ln(CLOSE_t / CLOSE_t−1)</code> примет 30-минутный разрыв за обычную минутную доходность и завысит оценку. Либо перестрой на регулярную минутную сетку (цена forward-fill, <code>volume = 0</code>), либо перейди на 5–15 минут, либо оставь только основную сессию 10:00–18:40 буднего дня, отбросив выходные, утро и вечер.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="kicker">Состав выгрузки</span><h2>Все 40 бумаг</h2></div>
+    <div class="scroll" style="max-height:560px; overflow-y:auto">
+      <table>
+        <thead><tr><th>#</th><th>Тикер</th><th>Бумага</th><th class="num">Кап., млрд ₽</th><th class="num">Свечей</th><th>Первая свеча</th><th>Последняя свеча</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="kicker">Работа с данными</span><h2>Загрузка в pandas</h2></div>
+    <pre><b>import</b> pandas <b>as</b> pd
+
+df = pd.read_excel(<b>"~/Desktop/Свечи/SBER_1min.xlsx"</b>, sheet_name=<b>"minute_candles"</b>)
+df.columns = [<b>"begin"</b>, <b>"end"</b>, <b>"open"</b>, <b>"high"</b>, <b>"low"</b>, <b>"close"</b>, <b>"volume"</b>, <b>"value"</b>]
+df[<b>"vwap"</b>] = df[<b>"value"</b>] / df[<b>"volume"</b>]
+
+<i># xlsx на 297 тыс. строк читается десятки секунд — если работать регулярно,</i>
+<i># один раз сконвертируй в parquet, дальше read_parquet это доли секунды</i>
+df.to_parquet(<b>"SBER_1min.parquet"</b>)</pre>
+    <p class="prose">Перевыгрузить или поменять параметры: <code>~/Desktop/Volatility/moex_minute_parser.py</code>, окружение — <code>source ~/Desktop/Volatility/.venv/bin/activate</code>. Ключи <code>--top</code>, <code>--days</code>, <code>--only ТИКЕР</code>, <code>--include-prefs</code>, <code>--no-liquidity-filter</code>.</p>
+  </section>
+
+  <footer>
+    <div>Источник данных — <a href="https://iss.moex.com/iss/reference/">MOEX ISS API</a>, публичный, без ключа. Время во всех файлах московское, как отдаёт биржа.</div>
+    <div>Выгрузка сформирована 27.09.2026 в 20:22. Ошибок при загрузке нет, все 41 файл проверены на целостность.</div>
+  </footer>
+</div>
+
+<script>
+  const data = [
+    [1,"SBER","Сбербанк России ПАО ао",6251.5,296960,"2025-09-27 17:04","2026-09-27 16:51"],
+    [2,"ROSN","ПАО НК Роснефть",3826.5,296423,"2025-09-27 17:04","2026-09-27 16:51"],
+    [3,"LKOH","НК ЛУКОЙЛ (ПАО) — ао",3709.3,294940,"2025-09-27 17:04","2026-09-27 16:51"],
+    [4,"NVTK","ПАО «НОВАТЭК» ао",3206.6,292762,"2025-09-27 17:04","2026-09-27 16:51"],
+    [5,"SIBN","Газпром нефть ПАО ао",2644.9,267316,"2025-09-27 17:04","2026-09-27 16:49"],
+    [6,"GAZP","«Газпром» (ПАО) ао",2356.7,296594,"2025-09-27 17:04","2026-09-27 16:51"],
+    [7,"GMKN","ГМК «Нор. Никель» ПАО ао",1812.3,290329,"2025-09-27 17:04","2026-09-27 16:51"],
+    [8,"TATN","ПАО «Татнефть» ао",1458.5,291207,"2025-09-27 17:04","2026-09-27 16:53"],
+    [9,"YDEX","МКПАО ЯНДЕКС",1443.0,291724,"2025-09-29 09:59","2026-09-27 16:53"],
+    [10,"PLZL","Полюс ПАО ао",1373.8,290465,"2025-09-27 17:04","2026-09-27 16:53"],
+    [11,"SNGS","Сургутнефтегаз ПАО ао",858.0,247504,"2025-09-27 17:04","2026-09-27 16:53"],
+    [12,"T","Т-Технологии МКПАО ао",674.8,289141,"2025-09-27 17:05","2026-09-27 16:53"],
+    [13,"VTBR","ао ПАО Банк ВТБ",662.7,296887,"2025-09-27 17:04","2026-09-27 16:56"],
+    [14,"PHOR","ФосАгро ПАО ао",655.7,255442,"2025-09-27 17:04","2026-09-27 16:52"],
+    [15,"AKRN","Акрон ПАО ао",654.5,31342,"2025-09-27 17:54","2026-09-27 16:44"],
+    [16,"OZON","МКПАО Озон",642.5,251798,"2025-11-11 09:59","2026-09-27 16:57"],
+    [17,"CHMF","Северсталь (ПАО) ао",538.5,283794,"2025-09-27 17:04","2026-09-27 16:57"],
+    [18,"X5","Корпоративный центр ИКС 5",494.8,294783,"2025-09-27 17:04","2026-09-27 16:57"],
+    [19,"NLMK","ПАО «НЛМК» ао",417.1,278053,"2025-09-27 17:04","2026-09-27 16:57"],
+    [20,"UNAC","Об. авиастр. корп. ПАО ао",401.3,158607,"2025-09-27 17:05","2026-09-27 16:55"],
+    [21,"DOMRF","ПАО ДОМ.РФ",372.8,218586,"2025-11-20 16:09","2026-09-27 16:52"],
+    [22,"PIKK","ПИК СЗ (ПАО) ао",356.9,242796,"2025-09-27 17:05","2026-09-27 16:54"],
+    [23,"RUAL","РУСАЛ ОК МКПАО ао",356.0,281384,"2025-09-27 17:04","2026-09-27 16:59"],
+    [24,"MTSS","Мобильные ТелеСистемы ПАО ао",351.7,278014,"2025-09-27 17:04","2026-09-27 16:58"],
+    [25,"MOEX","ПАО Московская Биржа",338.6,283185,"2025-09-27 17:04","2026-09-27 16:57"],
+    [26,"CBOM","«МКБ» ПАО ао",301.3,178210,"2025-09-27 17:04","2026-09-27 16:46"],
+    [27,"VSMO","Корп. ВСМПО-АВИСМА (ПАО) ао",264.5,60055,"2025-09-27 17:50","2026-09-27 16:22"],
+    [28,"IRAO","«Интер РАО» ПАО ао",249.2,293515,"2025-09-27 17:04","2026-09-27 17:02"],
+    [29,"MAGN","«Магнитогорск. мет. комб» ПАО ао",236.8,290113,"2025-09-27 17:04","2026-09-27 17:03"],
+    [30,"IRKT","«Яковлев» ПАО ак. об.-3",224.9,128530,"2025-09-27 17:05","2026-09-27 16:48"],
+    [31,"SVCB","Совкомбанк ао",215.6,269273,"2025-09-27 17:06","2026-09-27 17:02"],
+    [32,"LENT","Лента МКПАО ао",203.1,212588,"2025-09-27 17:04","2026-09-27 17:01"],
+    [33,"BANE","Башнефть АНК ао",201.4,101903,"2025-09-27 17:10","2026-09-27 17:00"],
+    [34,"EVRZ","ПАО ЕВРАЗ",197.7,10561,"2026-05-19 10:04","2026-09-25 18:42"],
+    [35,"FLOT","Совкомфлот ао",193.7,242932,"2025-09-27 17:04","2026-09-27 17:03"],
+    [36,"ENPG","МКПАО ЭН+ ГРУП ао",186.9,231319,"2025-09-27 17:26","2026-09-27 17:02"],
+    [37,"FESH","ДВ морское пароходство ПАО ао",173.2,201634,"2025-09-27 17:04","2026-09-27 17:04"],
+    [38,"HYDR","ПАО «РусГидро»",172.5,224729,"2025-09-27 17:05","2026-09-27 17:02"],
+    [39,"MGNT","«Магнит» ПАО ао",169.4,265542,"2025-09-28 09:59","2026-09-27 18:59"],
+    [40,"UGLD","ЮГК",160.5,264201,"2025-09-28 09:59","2026-09-27 18:59"]
+  ];
+  const nf = new Intl.NumberFormat("ru-RU");
+  document.getElementById("rows").innerHTML = data.map(function (r) {
+    return "<tr><td class=\"num\">" + r[0] + "</td><td class=\"fld\">" + r[1] + "</td><td>" + r[2] +
+      "</td><td class=\"num\">" + nf.format(r[3]) + "</td><td class=\"num\">" + nf.format(r[4]) +
+      "</td><td class=\"num mono\" style=\"font-size:13px\">" + r[5] +
+      "</td><td class=\"num mono\" style=\"font-size:13px\">" + r[6] + "</td></tr>";
+  }).join("");
+</script>
